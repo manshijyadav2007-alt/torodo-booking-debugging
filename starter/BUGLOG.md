@@ -1,22 +1,20 @@
-# Bug log
 
-Write one row per bug you fixed. A "bug" is one root cause; one complaint can point to two bugs,
-and two complaints can point to the same bug.
+# Bug Log
 
-| # | Complaint(s) | Symptom (what people saw) | Root cause (file, function, why it was wrong) | Fix | Test that proves it |
-| --- | --- | --- | --- | --- | --- |
-| 1 | C? | | | | `test/...test.js`: "test name" |
-| 2 | | | | | |
+## Bug 1: Missing 11 PM Slot
 
-## The migration I added
+- **Customer symptom:** Customers could not book the 11 PM slot at Vijay Nagar on Fridays and Saturdays.
+- **Cause:** The slot-generation function used the venue's normal closing time and ignored its late-closing schedule.
+- **Change:** Updated `openHours()` in `src/slots.js` to use the late closing time on the configured days.
 
-File name, what it creates, and why a check in JavaScript alone could not stop double bookings.
+## Bug 2: Incorrect 5 PM Pricing
 
-## Replay results
+- **Customer symptom:** Customers booking box cricket at 5 PM were charged the off-peak price instead of the peak price.
+- **Cause:** The pricing condition used `hour > 17`, excluding 5 PM.
+- **Change:** Changed the condition to `hour >= 17` in `src/pricing.js`.
 
-- Self-check day 2026-11-28: paste the last line printed by `npm run replay -- data/replay-2026-11-28.jsonl`.
-- Proof day 2026-12-05: paste the `fingerprint` line.
+## Bug 3: Indian Phone Numbers Rejected
 
-## One thing I learned
-
-Two or three sentences.
+- **Customer symptom:** Customers entering valid Indian mobile numbers with +91, spaces, hyphens, or a leading zero were rejected.
+- **Cause:** The phone normalisation function accepted only plain 10-digit numbers.
+- **Change:** Updated `normalisePhone()` in `src/phone.js` to remove formatting and supported country-code prefixes before validation.

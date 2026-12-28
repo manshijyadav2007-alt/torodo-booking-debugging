@@ -1,3 +1,4 @@
+
 // Slot prices in paise. booking-rules.md section 2.
 import { readFile } from 'node:fs/promises';
 
@@ -17,14 +18,21 @@ async function loadSpecialDates() {
 /** Price in paise of the one-hour slot starting at `hour` (IST) on `date` (YYYY-MM-DD). */
 export async function priceFor(pitch, date, hour) {
   const table = BASE_PAISE[pitch.sport];
+
   let price = table.offPeak;
-  if (hour > 17) price = table.peak;
+
+  // Peak pricing starts at 17:00.
+  if (hour >= 17) price = table.peak;
+
+  // Late pricing starts at 23:00.
   if (hour >= 23) price = table.late;
 
   const special = await loadSpecialDates();
   const day = new Date(date).getDay(); // 0 = Sunday ... 6 = Saturday
+
   if (day === 0 || day === 6 || special.dates.includes(date)) {
     price += special.surchargePaise;
   }
+
   return price;
 }
